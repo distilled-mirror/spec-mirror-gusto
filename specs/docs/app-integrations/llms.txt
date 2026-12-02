@@ -228,6 +228,8 @@
   - [Get all events](https://docs.gusto.com/app-integrations/reference/get-events.md): Fetch all events, going back up to 30 days, that your partner application has the required scopes for. Note that a partner does NOT have to have verified webhook subscriptions in order to utilize…
 
 ## Changelog
+- [v2026-06-15 Deprecation](https://docs.gusto.com/app-integrations/changelog/v2026-06-15-deprecation.md)
+- [v2026-12-01](https://docs.gusto.com/app-integrations/changelog/v2026-12-01.md)
 - [October, 2026](https://docs.gusto.com/app-integrations/changelog/october-2026.md)
 - [September, 2026](https://docs.gusto.com/app-integrations/changelog/september-2026.md)
 - [August, 2026](https://docs.gusto.com/app-integrations/changelog/august-2026.md)
@@ -236,5 +238,3 @@
 - [v2024-04-01 Sunset](https://docs.gusto.com/app-integrations/changelog/v2024-04-01-sunset.md)
 - [v2026-02-01 Deprecation](https://docs.gusto.com/app-integrations/changelog/v2026-02-01-deprecation.md)
 - [v2026-06-15](https://docs.gusto.com/app-integrations/changelog/v2026-06-15.md)
-- [May, 2026](https://docs.gusto.com/app-integrations/changelog/may-2026.md)
-- [April, 2026](https://docs.gusto.com/app-integrations/changelog/april-2026.md)

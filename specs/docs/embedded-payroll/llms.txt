@@ -38,7 +38,6 @@
   - [Document Events](https://docs.gusto.com/embedded-payroll/docs/document-events.md)
   - [Generated Document Events](https://docs.gusto.com/embedded-payroll/docs/generated-document-events.md)
   - [Location Events](https://docs.gusto.com/embedded-payroll/docs/location-events.md)
-  - [Member Portal Invitation Events](https://docs.gusto.com/embedded-payroll/docs/member-portal-invitation-events.md)
   - [Notification Events](https://docs.gusto.com/embedded-payroll/docs/notification-events.md)
   - [Payroll Events](https://docs.gusto.com/embedded-payroll/docs/payroll-events.md)
   - [Pay Schedule Events](https://docs.gusto.com/embedded-payroll/docs/pay-schedule-events.md)
@@ -48,10 +47,12 @@
   - [Partner Notification types](https://docs.gusto.com/embedded-payroll/docs/partner-notification-types.md): Resource table
   - [Testing Partner Notifications](https://docs.gusto.com/embedded-payroll/docs/testing-partner-notifications.md): Receive notification webhooks in demo
 - [Dev Assistant MCP](https://docs.gusto.com/embedded-payroll/docs/dev-assistant-mcp.md): Learn how to set up and test the Gusto Embedded Dev Assistant MCP server for AI-powered tools.
+- [Member Portal Invitation Events](https://docs.gusto.com/embedded-payroll/docs/member-portal-invitation-events.md)
 
 ## Guides: Build options
 - [Introduction](https://docs.gusto.com/embedded-payroll/docs/build-options-introduction.md): Learn about the available options for building with Gusto Embedded Payroll
 - [React SDK](https://docs.gusto.com/embedded-payroll/docs/react-sdk.md): A React component library for building payroll—deeply customizable and quick-to-deploy
+- [API Clients](https://docs.gusto.com/embedded-payroll/docs/api-clients.md)
 - [Gusto Flows (pre-built UI)](https://docs.gusto.com/embedded-payroll/docs/gusto-flows-pre-built-ui.md)
   - [Flows quickstart](https://docs.gusto.com/embedded-payroll/docs/flows-quickstart.md)
   - [Customize flows](https://docs.gusto.com/embedded-payroll/docs/customize-flows.md)
@@ -127,7 +128,7 @@
   - [Create a pay schedule](https://docs.gusto.com/embedded-payroll/docs/create-a-pay-schedule.md)
   - [Manage Pay Schedules via API](https://docs.gusto.com/embedded-payroll/docs/manage-pay-schedules-api.md)
 - [Payroll Digests API](https://docs.gusto.com/embedded-payroll/docs/payroll-digests-api.md): Fetch a summary of payroll state across many companies in a single request
-- [Batch Payroll Cancellation API](https://docs.gusto.com/embedded-payroll/docs/bulk-payroll-cancellations.md): Cancel multiple payrolls for companies
+- [Batch Payroll Cancellation API](https://docs.gusto.com/embedded-payroll/docs/bulk-payroll-cancellations.md)
 
 ## Guides: Reports
 - [Generate Custom Reports](https://docs.gusto.com/embedded-payroll/docs/generate-custom-reports.md)
@@ -138,12 +139,21 @@
 
 ## Guides: Product Partnerships
 - [Health Insurance (SimplyInsured)](https://docs.gusto.com/embedded-payroll/docs/health-insurance-simplyinsured.md)
+- [On-Demand Pay (Clair)](https://docs.gusto.com/embedded-payroll/docs/on-demand-pay-clair.md)
 - [Workers' Compensation (NEXT)](https://docs.gusto.com/embedded-payroll/docs/workers-compensation-next.md)
 - [401(k) (Guideline)](https://docs.gusto.com/embedded-payroll/docs/401k-guideline.md)
 - [Accounting integrations (Xero and QuickBooks Online)](https://docs.gusto.com/embedded-payroll/docs/testing-accounting-integrations-xero-and-qbo.md)
 
+## API Reference: Gusto API
+- Contractor Payment Groups
+  - [Generate printable contractor payment checks (pdf)](https://docs.gusto.com/embedded-payroll/reference/post-v1-contractor_payment_groups-contractor_payment_group_uuid-generated_documents-printable_contractor_payment_checks.md): This endpoint initiates the generation of contractor checks for the contractor payment group specified by contractor_payment_group_uuid. A generation status and corresponding request_uuid will be…
+- Payrolls
+  - [Get an employee earnings statement](https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement.md): Get an employee's earnings statement for the specified payroll as JSON. The statement has the same content as the pay stub PDF: gross earnings, taxes, deductions, employer contributions, a pay…
+- Treasury Tipped Occupation Codes
+  - [Get Treasury Tipped Occupation Codes](https://docs.gusto.com/embedded-payroll/reference/get-companies-company_uuid-treasury_tipped_occupation_codes.md): Returns the full list of 71 U.S. Treasury Tipped Occupation Codes (TTOCs), optionally filtered by category. Reference data; the response is identical across companies and cached for one day…
+
 ## API Reference: Versions
-- [What's new in v2026-06-15](https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-06-15.md)
+- [What's new in v2026-12-01](https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-02-01.md)
 
 ## API Reference: Token
 - Introspection
@@ -160,9 +170,9 @@
   - [Get a people batch](https://docs.gusto.com/embedded-payroll/reference/get-v1-people_batches-people_batch_uuid.md): Returns the status and results of a people batch.  Poll this endpoint to check the batch processing status and retrieve results.  scope: `people_batches:read`
 - Companies
   - [Create a partner managed company](https://docs.gusto.com/embedded-payroll/reference/post-v1-partner-managed-companies.md): Create a partner managed company. When you successfully call the API, it does the following: * Creates a new company in Gusto * Creates a new user using the provided email if the user does not…
-  - [Disassociate a partner managed company](https://docs.gusto.com/embedded-payroll/reference/put-v1-partner-managed-companies-company-uuid-disassociate.md): Disassociate a company from your embedded payroll product, reversing an earlier association or migration. You can only disassociate a company that is currently associated with your application.  📘…
   - [Get a company](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies.md): Get a company.  The employees:read scope is required to return home_address and non-work locations. The company_admin:read scope is required to return primary_payroll_admin. The signatories:read…
   - [Update a company](https://docs.gusto.com/embedded-payroll/reference/put-v1-companies.md): Update a company.  scope: `companies:write`
+  - [Disassociate a partner managed company](https://docs.gusto.com/embedded-payroll/reference/put-v1-partner-managed-companies-company-uuid-disassociate.md): Disassociate a company from your embedded payroll product, reversing an earlier association or migration. You can only disassociate a company that is currently associated with your application.  📘…
   - [Migrate company to embedded payroll](https://docs.gusto.com/embedded-payroll/reference/put-v1-partner-managed-companies-company-uuid-migrate.md): Migrate an existing Gusto customer to your embedded payroll product.  ### Prerequisites Before calling this endpoint: 1. The customer must connect their Gusto account to your application using…
   - [Check company migration readiness](https://docs.gusto.com/embedded-payroll/reference/get-v1-partner-managed-companies-company-uuid-migration_readiness.md): Check if an existing Gusto customer is ready to be migrated to embedded payroll. This endpoint returns blockers and warnings associated with migrating the company and is recommended to be called…
   - [Accept terms of service for a specific user](https://docs.gusto.com/embedded-payroll/reference/post-v1-partner-managed-companies-company-uuid-terms_of_service.md): Accept the Gusto Embedded Payroll's [Terms of Service](https://flows.gusto.com/terms) on behalf of a specific user. The user must have a role on the company.  scope: `terms_of_services:write`
@@ -178,8 +188,9 @@
   - [Get suspensions for this company](https://docs.gusto.com/embedded-payroll/reference/get-companies-company_uuid-suspensions.md): Get existing suspension records for this company. A company may have multiple suspension records if they have suspended their Gusto account more than once.  >📘 To check if company is already…
   - [Suspend a company's account](https://docs.gusto.com/embedded-payroll/reference/post-companies-company_uuid-suspensions.md): Use this endpoint to suspend a company. After suspension, company will no longer be able to run payroll but will retain access to their information, such as retrieving employee info or retrieving…
 - Bank Accounts
+  - [Set a company bank account as the default](https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-set-default.md): Set an existing, enabled company bank account as the default funding source for payroll.  If the bank account is already the default, no changes are made and the bank account is returned unchanged.…
   - [Create a company bank account](https://docs.gusto.com/embedded-payroll/reference/post-v1-companies-company_id-bank-accounts.md): This endpoint creates a new company bank account.  Upon being created, two verification deposits are automatically sent to the bank account, and the bank account's verification_status is…
-  - [Get all company bank accounts](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_id-bank-accounts.md): Returns company bank accounts. Currently, we only support a single default bank account per company.  scope: `company_bank_accounts:read`
+  - [Get all company bank accounts](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_id-bank-accounts.md): Returns the company's enabled bank accounts. Use the `default` field to identify the default account; the order of accounts is not guaranteed. Earlier API versions return only the default bank…
   - [Verify a company bank account](https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-verify.md): Verify a company bank account by confirming the two micro-deposits sent to the bank account.  Note that the order of the two deposits specified in request parameters does not matter. There's a…
   - [Create a bank account from a plaid processor token](https://docs.gusto.com/embedded-payroll/reference/post-v1-plaid-processor_token.md): This endpoint creates a new **verified** bank account by using a plaid processor token to retrieve its information.  > 📘 > To create a token please use the [plaid…
   - [Delete a company bank account](https://docs.gusto.com/embedded-payroll/reference/delete-v1-companies-company_id-bank-accounts-bank_account_id.md): This endpoint disables a company bank account.  A bank account cannot be disabled if it is used for any unprocessed payments.  scope: `company_bank_accounts:write`
@@ -211,6 +222,8 @@
   - [Get benefit fields requirements by benefit type](https://docs.gusto.com/embedded-payroll/reference/get-v1-benefits-benefits_id-requirements.md): Returns the field requirements for a given benefit type.  scope: `benefits:read`
   - [Get contribution exclusions for a company benefit](https://docs.gusto.com/embedded-payroll/reference/get-v1-company_benefits-company_benefit_id-contribution_exclusions.md): Returns all contributions for a given company benefit and whether they are excluded or not.  Currently this endpoint only works for 401-k and Roth 401-k benefit types.  scope: `company_benefits:read`
   - [Update contribution exclusions for a company benefit](https://docs.gusto.com/embedded-payroll/reference/put-v1-company_benefits-company_benefit_id-contribution_exclusions.md): Updates contribution exclusions for a given company benefit.  Currently this endpoint only works for 401-k and Roth 401-k benefit types.  scope: `company_benefits:write`
+- Reverse Wire Transactions
+  - [Get all reverse wire transactions for a company](https://docs.gusto.com/embedded-payroll/reference/get-reverse-wire-transactions.md): Returns a paginated list of reverse wire (drawdown) transactions for a company. Reverse wires are debit transactions initiated by Gusto to pull funds from a partner's bank account to cover payroll or…
 - Federal Tax Details
   - [Get a company's federal tax details](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_id-federal_tax_details.md): Retrieves a company's federal tax details including EIN verification status, tax payer type, filing form, and other federal tax configuration.  scope: `company_federal_taxes:read`
   - [Update a company's federal tax details](https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-federal_tax_details.md): Updates a company's federal tax details including EIN, legal name, tax payer type, filing form, and S-Corp taxation status. This information is required to onboard a company for use with Gusto…
@@ -227,8 +240,6 @@
 - Tax Payments
   - [Get all tax payments for a company](https://docs.gusto.com/embedded-payroll/reference/get-tax-payments.md): Fetches all tax payments Gusto has made (or scheduled) to tax agencies on behalf of a company.  scope: `tax_payments:read`
   - [Get a tax payment for a company](https://docs.gusto.com/embedded-payroll/reference/get-tax-payment.md): Fetches a single tax payment by UUID, including the payroll tax liabilities that make up the payment.  scope: `tax_payments:read`
-- Reverse Wire Transactions
-  - [Get all reverse wire transactions for a company](https://docs.gusto.com/embedded-payroll/reference/get-reverse-wire-transactions.md): Returns a paginated list of reverse wire (drawdown) transactions for a company. Reverse wires are debit transactions initiated by Gusto to pull funds from a partner's bank account to cover payroll or…
 - Company Attachment
   - [Get Company Attachment Details](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-attachment.md): Retrieve the detail of an attachment uploaded by the company.  ### Related guides - [Manage company attachments](doc:manage-company-attachments)  scope: `company_attachments:read`
   - [Get a temporary url to download the Company Attachment file](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-attachment-url.md): Retrieve a temporary url to download an attachment file uploaded by the company.  ### Related guides - [Manage company attachments](doc:manage-company-attachments)  scope: `company_attachments:read`
@@ -344,8 +355,6 @@
 
 ## API Reference: 1099 Contractors
 - Contractor Payment Groups
-  - [Generate printable contractor payment checks (pdf)](https://docs.gusto.com/embedded-payroll/reference/post-v1-contractor_payment_groups-contractor_payment_group_uuid-generated_documents-printable_contractor_payment_checks.md): This endpoint initiates the generation of contractor checks for the contractor payment group specified by contractor_payment_group_uuid. A generation status and corresponding request_uuid will be…
-- Contractor Payment Groups
   - [Create a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/post-v1-companies-company_id-contractor_payment_groups.md): Pay a group of contractors. Information needed depends on the contractor's wage type (hourly vs fixed)  scope: `payrolls:run`
   - [Get contractor payment groups for a company](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_id-contractor_payment_groups.md): Returns a list of minimal contractor payment groups within a given time period, including totals but not associated contractor payments.  scope: `payrolls:read`
   - [Preview a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/post-v1-companies-company_id-contractor_payment_groups-preview.md): Preview a group of contractor payments. Request will validate inputs and return preview of the contractor payment group including the expected `debit_date`. The `uuid` field will be null in the…
@@ -449,6 +458,15 @@
   - [Get partner disbursements for a payroll](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_id-payrolls-id-partner_disbursements.md): Get partner disbursements for a specific payroll.  scope: `partner_disbursements:read`
   - [Update partner disbursements for a payroll](https://docs.gusto.com/embedded-payroll/reference/patch-v1-companies-company_id-payrolls-id-partner_disbursements.md): Update partner disbursements for a specific payroll.  scope: `partner_disbursements:write`
 
+## API Reference: Member portal invitations
+- Member Portal Invitations
+  - [Create an employee member portal invitation](https://docs.gusto.com/embedded-payroll/reference/post-v1-employees-employee_id-member_portal_invitations.md): Generates a member portal invitation for the specified employee. If the employee already has an invitation that is not `complete`, calling this endpoint resends it with a new token, and the link from…
+  - [Get an employee member portal invitation](https://docs.gusto.com/embedded-payroll/reference/get-v1-employees-employee_id-member_portal_invitations.md): Returns the current status of an employee's member portal invitation (`pending`, `sent`, `verified`, `complete`, or `cancelled`) along with an `expired` flag indicating whether the invitation can…
+  - [Cancel an employee member portal invitation](https://docs.gusto.com/embedded-payroll/reference/delete-v1-employees-employee_id-member_portal_invitations.md): Cancels the member portal invitation for the specified employee.  Note: this endpoint does not cancel the employee's self-onboarding flow. If you want the company admin to take full control of…
+  - [Create a contractor member portal invitation](https://docs.gusto.com/embedded-payroll/reference/post-v1-contractors-contractor_uuid-member_portal_invitations.md): Generates a member portal invitation for the specified contractor. If the contractor already has an invitation that is not `complete`, calling this endpoint resends it with a new token, and the link…
+  - [Get a contractor member portal invitation](https://docs.gusto.com/embedded-payroll/reference/get-v1-contractors-contractor_uuid-member_portal_invitations.md): Returns the current status of a contractor's member portal invitation (`pending`, `sent`, `verified`, `complete`, or `cancelled`) along with an `expired` flag indicating whether the invitation can…
+  - [Cancel a contractor member portal invitation](https://docs.gusto.com/embedded-payroll/reference/delete-v1-contractors-contractor_uuid-member_portal_invitations.md): Cancels the member portal invitation for the specified contractor.  Note: this endpoint does not cancel the contractor's self-onboarding flow. If you want the company admin to take full control of…
+
 ## API Reference: Events
 - Events
   - [Get all events](https://docs.gusto.com/embedded-payroll/reference/get-events.md): Fetch all events, going back up to 30 days, that your partner application has the required scopes for. Note that a partner does NOT have to have verified webhook subscriptions in order to utilize…
@@ -470,16 +488,16 @@
   - [Get notifications for company](https://docs.gusto.com/embedded-payroll/reference/get-company-notifications.md): Returns all notifications relevant for the given company.  scope: `notifications:read`
 
 ## API Reference: Time Off Policies
+- [Update employee time off balances](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-balance.md): Updates time off hours balances for employees for a time off policy.  scope: `time_off_policies:write`
+- [Add employees to a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-add_employees.md): Add employees to a time off policy. Employees are required to have at least one job to be added to a time off policy. Accepts starting balances for non-unlimited policies  scope:…
+- [Create a time off policy](https://docs.gusto.com/embedded-payroll/reference/post-v1-companies-company_uuid-time_off_policies.md): Create a time off policy  scope: `time_off_policies:write`
+- [Get all time off policies for a company](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_uuid-time_off_policies.md): Get all time off policies for a company  scope: `time_off_policies:read`
+- [Update a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid.md): Update a time off policy  scope: `time_off_policies:write`
+- [Get a time off policy](https://docs.gusto.com/embedded-payroll/reference/get-v1-time_off_policies-time_off_policy_uuid.md): Get a time off policy  scope: `time_off_policies:read`
 - Time Off Policies
-  - [Create a time off policy](https://docs.gusto.com/embedded-payroll/reference/post-v1-companies-company_uuid-time_off_policies.md): Create a time off policy  scope: `time_off_policies:write`
-  - [Get a time off policy](https://docs.gusto.com/embedded-payroll/reference/get-v1-time_off_policies-time_off_policy_uuid.md): Get a time off policy  scope: `time_off_policies:read`
-  - [Get all time off policies for a company](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_uuid-time_off_policies.md): Get all time off policies for a company  scope: `time_off_policies:read`
-  - [Update a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid.md): Update a time off policy  scope: `time_off_policies:write`
-  - [Deactivate a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-deactivate.md): Deactivate a time off policy  scope: `time_off_policies:write`
   - [Calculate accruing time off hours](https://docs.gusto.com/embedded-payroll/reference/post-v1-payrolls-payroll_id-calculate_accruing_time_off_hours.md): Returns a list of accruing time off for each time off policy associated with the employee.  Factors affecting the accrued hours:  - the time off policy accrual method (whether they get pay per hour…
-  - [Update employee time off balances](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-balance.md): Updates time off hours balances for employees for a time off policy.  scope: `time_off_policies:write`
-  - [Add employees to a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-add_employees.md): Add employees to a time off policy. Employees are required to have at least one job to be added to a time off policy. Accepts starting balances for non-unlimited policies  scope:…
   - [Remove employees from a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-remove_employees.md): Remove employees from a time off policy  scope: `time_off_policies:write`
+  - [Deactivate a time off policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-time_off_policies-time_off_policy_uuid-deactivate.md): Deactivate a time off policy  scope: `time_off_policies:write`
 
 ## API Reference: Holiday Pay Policies
 - Holiday Pay Policies
@@ -489,6 +507,7 @@
   - [Delete a company's holiday pay policy](https://docs.gusto.com/embedded-payroll/reference/delete-v1-companies-company_uuid-holiday_pay_policy.md): Delete a company's holiday pay policy  scope: `holiday_pay_policies:write`
   - [Add employees to a company's holiday pay policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_uuid-holiday_pay_policy-add.md): Add employees to a company's holiday pay policy  scope: `holiday_pay_policies:write`
   - [Remove employees from a company's holiday pay policy](https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_uuid-holiday_pay_policy-remove.md): Remove employees from a company's holiday pay policy  scope: `holiday_pay_policies:write`
+- Holiday Pay Policies
   - [Preview a company's paid holidays](https://docs.gusto.com/embedded-payroll/reference/get-companies-company_uuid-paid_holidays.md): Preview a company's paid holidays  If a year is passed, paid holidays for that year will be returned. Otherwise, paid holidays for the next three years will be returned.  scope:…
 
 ## API Reference: Time Off Requests
@@ -556,25 +575,15 @@
   - [Accept a salary estimate](https://docs.gusto.com/embedded-payroll/reference/post-v1-salary_estimates-uuid-accept.md): Accept and finalize a salary estimate. This associates the estimate with an employee job and marks it as accepted.  Once accepted, the salary estimate becomes read-only for record-keeping purposes.…
   - [Search for BLS occupations](https://docs.gusto.com/embedded-payroll/reference/get-v1-salary_estimates-occupations.md): Search for Bureau of Labor Statistics (BLS) occupations by name or keyword. This endpoint helps users find the appropriate occupation codes to use when creating or updating salary estimates.  Returns…
 
-## API Reference: Member portal
-- Member Portal Invitations
-  - [Create an employee member portal invitation](https://docs.gusto.com/embedded-payroll/reference/post-v1-employees-employee_id-member_portal_invitations.md): Generates a member portal invitation for the specified employee. If the employee already has an invitation that is not `complete`, calling this endpoint resends it with a new token, and the link from…
-  - [Get an employee member portal invitation](https://docs.gusto.com/embedded-payroll/reference/get-v1-employees-employee_id-member_portal_invitations.md): Returns the current status of an employee's member portal invitation (`pending`, `sent`, `verified`, `complete`, or `cancelled`) along with an `expired` flag indicating whether the invitation can…
-  - [Cancel an employee member portal invitation](https://docs.gusto.com/embedded-payroll/reference/delete-v1-employees-employee_id-member_portal_invitations.md): Cancels the member portal invitation for the specified employee.  Note: this endpoint does not cancel the employee's self-onboarding flow. If you want the company admin to take full control of…
-  - [Create a contractor member portal invitation](https://docs.gusto.com/embedded-payroll/reference/post-v1-contractors-contractor_uuid-member_portal_invitations.md): Generates a member portal invitation for the specified contractor. If the contractor already has an invitation that is not `complete`, calling this endpoint resends it with a new token, and the link…
-  - [Get a contractor member portal invitation](https://docs.gusto.com/embedded-payroll/reference/get-v1-contractors-contractor_uuid-member_portal_invitations.md): Returns the current status of a contractor's member portal invitation (`pending`, `sent`, `verified`, `complete`, or `cancelled`) along with an `expired` flag indicating whether the invitation can…
-  - [Cancel a contractor member portal invitation](https://docs.gusto.com/embedded-payroll/reference/delete-v1-contractors-contractor_uuid-member_portal_invitations.md): Cancels the member portal invitation for the specified contractor.  Note: this endpoint does not cancel the contractor's self-onboarding flow. If you want the company admin to take full control of…
-
-## API Reference: Reference Data
-- Treasury Tipped Occupation Codes
-  - [Get Treasury Tipped Occupation Codes](https://docs.gusto.com/embedded-payroll/reference/get-companies-company_uuid-treasury_tipped_occupation_codes.md): Returns the full list of 71 U.S. Treasury Tipped Occupation Codes (TTOCs), optionally filtered by category. Reference data; the response is identical across companies and cached for one day…
-
 ## Pages
 - [API Policy](https://docs.gusto.com/embedded-payroll/page/api-policy.md)
 - [API Status](https://docs.gusto.com/embedded-payroll/page/api-status.md)
 - [Security at Gusto](https://docs.gusto.com/embedded-payroll/page/security-at-gusto.md)
 
 ## Changelog
+- [v2026-06-15 Deprecation](https://docs.gusto.com/embedded-payroll/changelog/v2026-06-15-deprecation.md)
+- [v2026-12-01](https://docs.gusto.com/embedded-payroll/changelog/v2026-12-01.md)
+- [12-01-26 Partner notification changes](https://docs.gusto.com/embedded-payroll/changelog/12-01-26-partner-notification-changes.md)
 - [Added Tax Filings endpoints](https://docs.gusto.com/embedded-payroll/changelog/added-tax-filings-endpoints.md)
 - [Added support for parallel payroll updates on large rosters](https://docs.gusto.com/embedded-payroll/changelog/added-support-for-parallel-payroll-updates-on-large-rosters.md)
 - [Added Payroll by Workweek support for earning types, pay schedules, and payrolls](https://docs.gusto.com/embedded-payroll/changelog/added-payroll-by-workweek-support-for-earning-types-pay-schedules-and-payrolls.md)
@@ -582,6 +591,3 @@
 - [Added validation for webhook subscription URLs](https://docs.gusto.com/embedded-payroll/changelog/return-422-for-invalid-or-inaccessible-webhook-subscription-urls.md)
 - [10-01-26 Partner notification changes](https://docs.gusto.com/embedded-payroll/changelog/10-01-26-partner-notification-changes.md)
 - [Added contractor lifecycle webhooks for future-dated transitions](https://docs.gusto.com/embedded-payroll/changelog/added-contractor-lifecycle-webhooks-for-future-dated-transitions.md)
-- [Filter tax payments by payroll](https://docs.gusto.com/embedded-payroll/changelog/filter-tax-payments-by-payroll.md)
-- [09-01-26 Partner notification changes](https://docs.gusto.com/embedded-payroll/changelog/09-01-26-partner-notification-changes.md)
-- [Added Tax Payments endpoints](https://docs.gusto.com/embedded-payroll/changelog/added-tax-payments-endpoints.md)

@@ -3,7 +3,7 @@
     "https://docs.gusto.com/app-integrations/llms.txt",
     "https://docs.gusto.com/embedded-payroll/llms.txt"
   ],
-  "count": 460,
+  "count": 462,
   "pages": [
     {
       "page": "https://docs.gusto.com/app-integrations/reference/delete-department",
@@ -1511,6 +1511,11 @@
       "file": "embedded-payroll/reference/get-v1-payroll_digests-payroll_digest_uuid.md"
     },
     {
+      "page": "https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement",
+      "markdown": "https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement.md",
+      "file": "embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement.md"
+    },
+    {
       "page": "https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub",
       "markdown": "https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub.md",
       "file": "embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub.md"
@@ -1976,6 +1981,11 @@
       "file": "embedded-payroll/reference/put-v1-companies.md"
     },
     {
+      "page": "https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-set-default",
+      "markdown": "https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-set-default.md",
+      "file": "embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-set-default.md"
+    },
+    {
       "page": "https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-verify",
       "markdown": "https://docs.gusto.com/embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-verify.md",
       "file": "embedded-payroll/reference/put-v1-companies-company_id-bank-accounts-verify.md"
@@ -2301,9 +2311,9 @@
       "file": "embedded-payroll/reference/redebit-recovery-case.md"
     },
     {
-      "page": "https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-06-15",
-      "markdown": "https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-06-15.md",
-      "file": "embedded-payroll/reference/whats-new-in-v2026-06-15.md"
+      "page": "https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-02-01",
+      "markdown": "https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-02-01.md",
+      "file": "embedded-payroll/reference/whats-new-in-v2026-02-01.md"
     }
   ]
 }

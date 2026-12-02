@@ -1820,6 +1820,110 @@
         "x-gusto-rswag": true
       }
     },
+    "/v1/companies/{company_id}/bank_accounts/{bank_account_uuid}/set_default": {
+      "put": {
+        "description": "Set an existing, enabled company bank account as the default funding source for payroll.\n\nIf the bank account is already the default, no changes are made and the bank account is returned unchanged.\n\n### Related guides\n- [Manage company bank accounts](doc:manage-company-bank-accounts)\n\nscope: `company_bank_accounts:write`",
+        "operationId": "put-v1-companies-company_id-bank-accounts-set-default",
+        "parameters": [
+          {
+            "description": "Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used.",
+            "in": "header",
+            "name": "X-Gusto-API-Version",
+            "schema": {
+              "default": "2026-12-01",
+              "enum": [
+                "2026-12-01"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The UUID of the company",
+            "in": "path",
+            "name": "company_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The UUID of the company bank account",
+            "in": "path",
+            "name": "bank_account_uuid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "success_status": {
+                    "value": {
+                      "$ref": "#/components/schemas/Company-Bank-Account/x-examples/success_status"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Company-Bank-Account"
+                }
+              }
+            },
+            "description": "Successful"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "not_found": {
+                    "value": {
+                      "$ref": "#/components/schemas/Not-Found-Error-Object/x-examples/not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Not-Found-Error-Object"
+                }
+              }
+            },
+            "description": "Not Found\n\nThe requested resource does not exist. Make sure the provided UUID is valid.\n"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "bank_account_set_default_not_enabled": {
+                    "value": {
+                      "$ref": "#/components/schemas/Unprocessable-Entity-Error-Object/x-examples/bank_account_set_default_not_enabled"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Unprocessable-Entity-Error-Object"
+                }
+              }
+            },
+            "description": "Unprocessable Entity\n\nThis may happen when the body of your request contains errors such as `invalid_attribute_value`, or the request fails due to an `invalid_operation`. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details.\n"
+          }
+        },
+        "security": [
+          {
+            "CompanyAccessAuth": []
+          }
+        ],
+        "summary": "Set a company bank account as the default",
+        "tags": [
+          "Bank Accounts"
+        ],
+        "x-gusto-integration-type": [
+          "embedded"
+        ],
+        "x-gusto-rswag": true
+      }
+    },
     "/v1/companies/{company_id}/bank_accounts/{bank_account_uuid}/verify": {
       "put": {
         "description": "Verify a company bank account by confirming the two micro-deposits sent to the bank account.\n\nNote that the order of the two deposits specified in request parameters does not matter.\nThere's a maximum of 5 verification attempts, after which we will automatically initiate a new set of micro-deposits and require the bank account to be verified with the new micro-deposits.\n\n### Bank account verification in demo\nIn the demo environment, use the `POST /v1/companies/{company_id}/bank_accounts/{bank_account_uuid}/send_test_deposits` endpoint to simulate the micro-deposits transfer and return the two amounts in the response. You can call this endpoint as many times as you wish to retrieve the values of the two micro-deposits.\n\n### Webhooks\n- `company.bank_account.verified`: Fires when the company bank account is successfully verified.\n\n### Related guides\n- [Manage company bank accounts](https://docs.gusto.com/embedded-payroll/docs/manage-company-bank-accounts)\n- [Bank Account Events](https://docs.gusto.com/embedded-payroll/docs/bank-account-events)\n\nscope: `company_bank_accounts:write`",
@@ -30265,6 +30369,93 @@
         "x-gusto-rswag": true
       }
     },
+    "/v1/payrolls/{payroll_id}/employees/{employee_id}/earnings_statement": {
+      "get": {
+        "description": "Get an employee's earnings statement for the specified payroll as JSON. The statement has the same content as the pay stub PDF: gross earnings, taxes, deductions, employer contributions, a pay summary, and time off balances.\n\nAmounts in this response are display strings that include a currency symbol and thousands separators, for example `\"$2,100.00\"`.\n\nTo download the pay stub as a PDF, use [GET /v1/payrolls/{payroll_id}/employees/{employee_id}/pay_stub](ref:get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub).\n\nscope: `pay_stubs:read`",
+        "operationId": "get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement",
+        "parameters": [
+          {
+            "description": "Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used.",
+            "in": "header",
+            "name": "X-Gusto-API-Version",
+            "schema": {
+              "default": "2026-12-01",
+              "enum": [
+                "2026-12-01"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The UUID of the payroll",
+            "in": "path",
+            "name": "payroll_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The UUID of the employee",
+            "in": "path",
+            "name": "employee_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "success_status": {
+                    "value": {
+                      "$ref": "#/components/schemas/Earnings-Statement/x-examples/success_status"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Earnings-Statement"
+                }
+              }
+            },
+            "description": "successful"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "not_found": {
+                    "value": {
+                      "$ref": "#/components/schemas/Not-Found-Error-Object/x-examples/not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Not-Found-Error-Object"
+                }
+              }
+            },
+            "description": "Not Found\n\nThe requested resource does not exist. Make sure the provided UUID is valid.\n"
+          }
+        },
+        "security": [
+          {
+            "CompanyAccessAuth": []
+          }
+        ],
+        "summary": "Get an employee earnings statement",
+        "tags": [
+          "Payrolls"
+        ],
+        "x-gusto-integration-type": [
+          "embedded"
+        ],
+        "x-gusto-rswag": true
+      }
+    },
     "/v1/payrolls/{payroll_id}/employees/{employee_id}/pay_stub": {
       "get": {
         "description": "Get an employee's pay stub for the specified payroll. By default, an application/pdf response will be returned. No other content types are currently supported, but may be supported in the future.\n\nscope: `pay_stubs:read`",
@@ -37048,6 +37239,14 @@
             "description": "UUID of the company",
             "type": "string"
           },
+          "default": {
+            "description": "Whether this is the company's default bank account.",
+            "type": "boolean"
+          },
+          "funding_method_uuid": {
+            "description": "Stable UUID of the funding method backing this bank account.",
+            "type": "string"
+          },
           "hidden_account_number": {
             "description": "Masked bank account number",
             "type": "string"
@@ -37079,7 +37278,7 @@
             "description": "The Plaid connection status of the bank account. Only applies when verification type is Plaid."
           },
           "reverse_wire_enabled": {
-            "description": "Whether the company has at least one bank account with active reverse-wire\nfunding. The same value is returned on every bank-account row in this\nresponse.",
+            "description": "Whether this bank account has an associated reverse-wire funding method,\nmatched to this account by account number. Returns `true` whenever a\nmatching reverse-wire funding method exists — including when it is not\nyet verified or is still being set up. Returns `false` if no match is\nfound.",
             "type": [
               "boolean",
               "null"
@@ -37113,13 +37312,25 @@
           }
         },
         "required": [
-          "uuid"
+          "uuid",
+          "company_uuid",
+          "account_type",
+          "routing_number",
+          "hidden_account_number",
+          "verification_status",
+          "verification_type",
+          "name",
+          "reverse_wire_enabled",
+          "funding_method_uuid",
+          "default"
         ],
         "type": "object",
         "x-examples": {
           "plaid_external_status": {
             "account_type": "Checking",
             "company_uuid": "e2c4c0ce-2986-48b9-86cf-ec27f6ed9a36",
+            "default": true,
+            "funding_method_uuid": "9f3c2b1a-7e4d-4c8b-9a2f-1d6e5b4c3a2b",
             "hidden_account_number": "XXXX4087",
             "name": "Employer Funding Account",
             "reverse_wire_enabled": true,
@@ -37131,6 +37342,8 @@
           "success_status": {
             "account_type": "Checking",
             "company_uuid": "e2c4c0ce-2986-48b9-86cf-ec27f6ed9a36",
+            "default": true,
+            "funding_method_uuid": "9f3c2b1a-7e4d-4c8b-9a2f-1d6e5b4c3a2b",
             "hidden_account_number": "XXXX4087",
             "name": "Employer Funding Account",
             "reverse_wire_enabled": false,
@@ -42494,6 +42707,678 @@
             ]
           }
         }
+      },
+      "Earnings-Statement": {
+        "description": "The representation of an employee earnings statement for one payroll. Amount fields are display strings with a currency symbol and thousands separators, for example `$2,100.00`.",
+        "properties": {
+          "check_amount": {
+            "description": "The check amount as a display string, for example `$2,100.00`.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "company": {
+            "description": "The company that ran the payroll.",
+            "properties": {
+              "address": {
+                "$ref": "#/components/schemas/Earnings-Statement-Address",
+                "description": "The company filing address."
+              },
+              "name": {
+                "description": "The legal name of the company.",
+                "type": "string"
+              },
+              "trade_name": {
+                "description": "The trade name of the company.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "readOnly": true,
+            "type": "object"
+          },
+          "company_taxes": {
+            "description": "The taxes paid by the employer for the employee.",
+            "items": {
+              "properties": {
+                "current_amount": {
+                  "description": "The amount paid in this payroll as a display string. This is `null` when there is no amount for this payroll.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "The name of the tax.",
+                  "type": "string"
+                },
+                "tooltip": {
+                  "description": "Help text that explains the tax.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ytd_amount": {
+                  "description": "The amount paid year to date as a display string.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "employee": {
+            "description": "The employee that the statement is for.",
+            "properties": {
+              "address": {
+                "$ref": "#/components/schemas/Earnings-Statement-Address",
+                "description": "The employee home address on the check date. This field is not present when the employee has no home address."
+              },
+              "masked_ssn": {
+                "description": "The Social Security number with all but the last four digits masked, for example `XXX-XX-6789`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "The full name of the employee.",
+                "type": "string"
+              },
+              "personal_note": {
+                "description": "A note to the employee that is printed on the statement.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "readOnly": true,
+            "type": "object"
+          },
+          "employee_deductions": {
+            "description": "The deductions withheld from the employee pay, such as benefits and garnishments.",
+            "items": {
+              "properties": {
+                "correction": {
+                  "$ref": "#/components/schemas/Earnings-Statement-Correction",
+                  "description": "The correction details. This is empty when `has_correction` is not `true`."
+                },
+                "current_amount": {
+                  "description": "The amount deducted in this payroll as a display string. This is `null` when there is no amount for this payroll.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "has_correction": {
+                  "description": "Whether the deduction includes a correction.",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "The name of the deduction.",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "The type of the deduction.",
+                  "type": "string"
+                },
+                "ytd_amount": {
+                  "description": "The amount deducted year to date as a display string.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "employee_gross_earnings": {
+            "description": "The earning lines for the payroll, such as regular hours, overtime, and bonuses. Per-location header and subtotal rows are not included.",
+            "items": {
+              "properties": {
+                "amount": {
+                  "description": "The amount for this payroll as a display string.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hours": {
+                  "description": "The hours for the earning.",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "description": "A label that describes the earning, for example `Salaried`.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "The name of the earning, for example `Regular Hours`.",
+                  "type": "string"
+                },
+                "rate": {
+                  "description": "The pay rate as a display string, for example `$34.62`.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tooltip": {
+                  "description": "Help text that explains the earning.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ytd_amount": {
+                  "description": "The year-to-date amount as a display string.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "employee_gross_earnings_total": {
+            "description": "The totals row for gross earnings, including imputed pay.",
+            "properties": {
+              "amount": {
+                "description": "The total gross amount for this payroll as a display string.",
+                "type": "string"
+              },
+              "hours": {
+                "description": "The total hours for the payroll.",
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "name": {
+                "description": "The row name, `Totals`.",
+                "type": "string"
+              },
+              "ytd_amount": {
+                "description": "The total year-to-date gross amount as a display string.",
+                "type": "string"
+              }
+            },
+            "readOnly": true,
+            "type": "object"
+          },
+          "employee_taxes": {
+            "description": "The taxes withheld from the employee.",
+            "items": {
+              "properties": {
+                "asterisk": {
+                  "description": "A footnote marker for the tax. This is an empty string when there is no footnote.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "current_amount": {
+                  "description": "The amount withheld in this payroll as a display string. This is `null` when there is no amount for this payroll.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "The name of the tax.",
+                  "type": "string"
+                },
+                "tooltip": {
+                  "description": "Help text that explains the tax.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ytd_amount": {
+                  "description": "The amount withheld year to date as a display string.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "employer_contributions": {
+            "description": "The contributions that the employer makes for the employee, such as benefits.",
+            "items": {
+              "properties": {
+                "correction": {
+                  "$ref": "#/components/schemas/Earnings-Statement-Correction",
+                  "description": "The correction details. This is empty when `has_correction` is not `true`."
+                },
+                "current_amount": {
+                  "description": "The amount contributed in this payroll as a display string. This is `null` when there is no amount for this payroll.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "has_correction": {
+                  "description": "Whether the contribution includes a correction.",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "The name of the contribution.",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "The type of the contribution.",
+                  "type": "string"
+                },
+                "ytd_amount": {
+                  "description": "The amount contributed year to date as a display string.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "footer": {
+            "description": "Flags that control the footer notes on the statement.",
+            "properties": {
+              "has_benefit_correction": {
+                "description": "Whether a benefit correction applies to this statement.",
+                "type": "boolean"
+              },
+              "has_custom_withholding": {
+                "description": "Whether the employee has a custom withholding.",
+                "type": "boolean"
+              },
+              "imputed_pay_info": {
+                "description": "Whether income tax was adjusted for imputed pay.",
+                "type": "boolean"
+              },
+              "show_help_center_link": {
+                "description": "Whether the statement shows a link to the overtime help center article.",
+                "type": "boolean"
+              }
+            },
+            "readOnly": true,
+            "type": "object"
+          },
+          "formatted_check_date": {
+            "description": "The check date as display text, for example `Oct 26, 2021`.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formatted_pay_period": {
+            "description": "The pay period as display text, for example `Oct 7, 2021 - Oct 22, 2021`.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "is_converted_to_check": {
+            "description": "Whether the payment was converted to a check.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "is_draft": {
+            "description": "Whether the payroll is still a draft.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "is_historical": {
+            "description": "Whether the payroll is a historical payroll that was entered into Gusto after it was paid elsewhere.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "is_off_cycle": {
+            "description": "Whether the payroll is an off-cycle payroll.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "is_reconciliation_payroll": {
+            "description": "Whether the payroll is a reconciliation payroll.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "off_cycle_display_name": {
+            "description": "The display name of the off-cycle reason. This is `null` when the payroll is not an off-cycle payroll.",
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_line_items": {
+            "description": "One line of text for each payment record on the statement, in the form `Description: $amount`. The array is empty when there are no payment records.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "show_oregon_specific_info": {
+            "description": "Whether the statement shows Oregon specific information. This is `true` when Oregon statewide transit or similar Oregon employee income tax applies to the employee.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "summary": {
+            "description": "The pay summary rows, such as gross earnings, taxes, net pay, and check amount.",
+            "items": {
+              "properties": {
+                "current_amount": {
+                  "description": "The value for this payroll. This is a display string for currency rows, and the hours worked for the `Total Hours Worked` row.",
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "name": {
+                  "description": "The name of the summary row.",
+                  "type": "string"
+                },
+                "reimbursement_list": {
+                  "description": "The reimbursements in the row. This is an array for the `Total Reimbursements` row, and `null` for all other rows.",
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "tooltip": {
+                  "description": "Help text that explains the row.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ytd_amount": {
+                  "description": "The year-to-date value. This is a display string for currency rows, and a number of hours for the `Total Hours Worked` row.",
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "time_off_policies": {
+            "description": "The time off balances for the employee.",
+            "items": {
+              "properties": {
+                "details": {
+                  "description": "The balance lines for the policy.",
+                  "items": {
+                    "properties": {
+                      "description": {
+                        "description": "What the line shows, for example `Hours used this period`.",
+                        "type": "string"
+                      },
+                      "hours": {
+                        "description": "The hours as text. Hours accrued carry a leading `+`.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "description": "The name of the time off policy.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "is_draft",
+          "formatted_pay_period",
+          "formatted_check_date",
+          "check_amount",
+          "company",
+          "employee",
+          "employee_gross_earnings",
+          "employee_taxes",
+          "company_taxes",
+          "employee_deductions",
+          "employer_contributions",
+          "summary",
+          "time_off_policies",
+          "footer"
+        ],
+        "type": "object",
+        "x-examples": {
+          "success_status": {
+            "check_amount": "$2,100.00",
+            "company": {
+              "address": {
+                "city": "Lake Cara",
+                "country": "US",
+                "state": "CA",
+                "street_1": "39057 Broderick Light",
+                "street_2": "Apt. 612",
+                "zip": "94107"
+              },
+              "name": "Roc",
+              "trade_name": ""
+            },
+            "company_taxes": [
+              {
+                "current_amount": "$186.00",
+                "name": "Social Security",
+                "tooltip": "Social Security tax paid by your employer.",
+                "ytd_amount": "$186.00"
+              }
+            ],
+            "employee": {
+              "address": {
+                "city": "San Francisco",
+                "country": "US",
+                "state": "CA",
+                "street_1": "3121 Milky Way",
+                "street_2": "",
+                "zip": "94107"
+              },
+              "masked_ssn": "XXX-XX-6789",
+              "name": "Calvin Hobbes",
+              "personal_note": ""
+            },
+            "employee_deductions": [
+              {
+                "correction": {},
+                "current_amount": "$100.00",
+                "has_correction": false,
+                "name": "Health Insurance",
+                "type": "Medical",
+                "ytd_amount": "$100.00"
+              }
+            ],
+            "employee_gross_earnings": [
+              {
+                "amount": "$3,000.00",
+                "hours": "86.666667",
+                "label": "Salaried",
+                "name": "Regular Hours",
+                "rate": "$34.62",
+                "tooltip": "The total regular hours and wages you've earned.",
+                "ytd_amount": "$3,000.00"
+              }
+            ],
+            "employee_gross_earnings_total": {
+              "amount": "$3,000.00",
+              "hours": "86.666667",
+              "name": "Totals",
+              "ytd_amount": "$3,000.00"
+            },
+            "employee_taxes": [
+              {
+                "asterisk": "",
+                "current_amount": "$816.05",
+                "name": "Federal Income Tax",
+                "tooltip": "Federal income tax is calculated on a graduated rate.",
+                "ytd_amount": "$816.05"
+              }
+            ],
+            "employer_contributions": [
+              {
+                "correction": {},
+                "current_amount": "$50.00",
+                "has_correction": false,
+                "name": "401(k)",
+                "type": "401(k)",
+                "ytd_amount": "$50.00"
+              }
+            ],
+            "footer": {
+              "has_benefit_correction": false,
+              "has_custom_withholding": false,
+              "imputed_pay_info": false,
+              "show_help_center_link": false
+            },
+            "formatted_check_date": "Oct 26, 2021",
+            "formatted_pay_period": "Oct 7, 2021 - Oct 22, 2021",
+            "is_converted_to_check": true,
+            "is_draft": false,
+            "is_historical": false,
+            "is_off_cycle": false,
+            "is_reconciliation_payroll": false,
+            "off_cycle_display_name": "",
+            "record_line_items": [],
+            "show_oregon_specific_info": false,
+            "summary": [
+              {
+                "current_amount": "$3,000.00",
+                "name": "Gross Earnings",
+                "reimbursement_list": "",
+                "tooltip": "This is the total amount of regular, bonus, and other wages you've earned, including taxable benefits.",
+                "ytd_amount": "$3,000.00"
+              },
+              {
+                "current_amount": "$2,100.00",
+                "name": "Net Pay",
+                "reimbursement_list": "",
+                "tooltip": "Gross earnings less taxes, deductions, and imputed pay.",
+                "ytd_amount": "$2,100.00"
+              },
+              {
+                "current_amount": "$2,100.00",
+                "name": "Check Amount",
+                "reimbursement_list": "",
+                "tooltip": "Net pay plus any reimbursements.",
+                "ytd_amount": "$2,100.00"
+              }
+            ],
+            "time_off_policies": [
+              {
+                "details": [
+                  {
+                    "description": "Hours used this period",
+                    "hours": "0.00"
+                  },
+                  {
+                    "description": "Hours accrued this period",
+                    "hours": "+6.00"
+                  },
+                  {
+                    "description": "Remaining Sick Balance",
+                    "hours": "0.00"
+                  }
+                ],
+                "name": "Sick"
+              }
+            ]
+          }
+        },
+        "x-tags": [
+          "Payrolls"
+        ]
+      },
+      "Earnings-Statement-Address": {
+        "description": "An address printed on an earnings statement.",
+        "properties": {
+          "city": {
+            "description": "The city.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "country": {
+            "description": "The country.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "description": "The two-letter state code.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "street_1": {
+            "description": "The first line of the street address.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "street_2": {
+            "description": "The second line of the street address.",
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zip": {
+            "description": "The ZIP code.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Earnings-Statement-Correction": {
+        "description": "A correction applied to a benefit deduction or employer contribution. Empty when there is no correction.",
+        "properties": {
+          "base_amount": {
+            "description": "The amount before the correction.",
+            "readOnly": true,
+            "type": "number"
+          },
+          "correction_amount": {
+            "description": "The correction amount.",
+            "readOnly": true,
+            "type": "number"
+          },
+          "type": {
+            "description": "The kind of correction.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
       },
       "Embedded-Time-Off-Balance": {
         "description": "Time off balance for an employee, grouped by policy.",
@@ -59466,12 +60351,21 @@
               }
             ]
           },
-          "bank_account_create_unfunded_payments": {
+          "async_delete_large_payroll": {
             "errors": [
               {
                 "category": "invalid_operation",
                 "error_key": "base",
-                "message": "FundingMethod has unfunded payments"
+                "message": "Payroll is too large for synchronous deletion. Please set async=true to delete this payroll asynchronously."
+              }
+            ]
+          },
+          "bank_account_cannot_demote_default": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "This bank account is currently the company's default. To change the default, set a different bank account as the default instead."
               }
             ]
           },
@@ -59490,6 +60384,15 @@
                 "category": "invalid_attribute_value",
                 "error_key": "routing_number",
                 "message": "Routing number is required."
+              }
+            ]
+          },
+          "bank_account_set_default_not_enabled": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "This bank account is not enabled."
               }
             ]
           },
@@ -59737,6 +60640,15 @@
                 "category": "invalid_operation",
                 "error_key": "base",
                 "message": "Compensation has already been processed on payroll. It is no longer modifiable."
+              }
+            ]
+          },
+          "compensation_effective_date_before_processed_payroll": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "effective_date",
+                "message": "Effective date is invalid. You can select any day that the employee hasn’t been paid for yet. Minimum effective date is 2026-01-01."
               }
             ]
           },
@@ -60058,12 +60970,39 @@
               }
             ]
           },
-          "ein_collision": {
+          "ein_collision_manual_support": {
             "errors": [
               {
                 "category": "invalid_attribute_value",
                 "error_key": "ein",
-                "message": "EIN is already in use"
+                "message": "EIN belongs to an existing Gusto account that cannot be resolved automatically. Please contact support to proceed.",
+                "metadata": {
+                  "resolution": "manual_support"
+                }
+              }
+            ]
+          },
+          "ein_collision_migrate": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "ein",
+                "message": "EIN belongs to an active Gusto account. The customer must migrate their existing account to proceed.",
+                "metadata": {
+                  "resolution": "migrate"
+                }
+              }
+            ]
+          },
+          "ein_collision_unsuspend_and_migrate": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "ein",
+                "message": "EIN belongs to a suspended Gusto account. The customer must unsuspend their existing account and then migrate it to proceed.",
+                "metadata": {
+                  "resolution": "unsuspend_and_migrate"
+                }
               }
             ]
           },
@@ -60758,6 +61697,21 @@
               }
             ]
           },
+          "job_invalid_treasury_tipped_occupation_code": {
+            "errors": [
+              {
+                "category": "nested_errors",
+                "error_key": "treasury_tipped_occupation_codes[0]",
+                "errors": [
+                  {
+                    "category": "invalid_attribute_value",
+                    "error_key": "code",
+                    "message": "Treasury tipped occupation code is not a valid code"
+                  }
+                ]
+              }
+            ]
+          },
           "job_primary_cannot_delete": {
             "errors": [
               {
@@ -60776,21 +61730,30 @@
               }
             ]
           },
+          "masked_ein_not_allowed": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "ein",
+                "message": "Ein cannot be a masked value"
+              }
+            ]
+          },
+          "masked_ssn_not_allowed": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "ssn",
+                "message": "Ssn cannot be a masked value"
+              }
+            ]
+          },
           "maximum_employee_uuids_surpassed": {
             "errors": [
               {
                 "category": "invalid_attribute_value",
                 "error_key": "employee_uuids",
-                "message": "Exceeded maximum of 100 for lookup."
-              }
-            ]
-          },
-          "maximum_off_roster_additions_surpassed": {
-            "errors": [
-              {
-                "category": "invalid_attribute_value",
-                "error_key": "employee_uuids",
-                "message": "Cannot add more than 25 new employees to the payroll per call."
+                "message": "Exceeded maximum of 25 for lookup."
               }
             ]
           },
@@ -60996,6 +61959,15 @@
               }
             ]
           },
+          "off_cycle_maximum_employees_surpassed": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "employee_uuids",
+                "message": "Cannot create an off-cycle payroll with more than 25 employees. Additional employees can be added afterward via the prepare endpoint."
+              }
+            ]
+          },
           "onboarded_employee": {
             "errors": [
               {
@@ -61086,6 +62058,20 @@
               }
             ]
           },
+          "pay_schedule_legacy_days_removed": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "day_1",
+                "message": "Day 1 is no longer supported; use first_pay_period_pay_day for pay days or first_pay_period_end_day for flexible pay period end days"
+              },
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "day_2",
+                "message": "Day 2 is no longer supported; use second_pay_period_pay_day for pay days or second_pay_period_end_day for flexible pay period end days"
+              }
+            ]
+          },
           "pay_schedule_malformed_dates": {
             "errors": [
               {
@@ -61129,6 +62115,15 @@
                 "category": "invalid_attribute_value",
                 "error_key": "workweek_start_day",
                 "message": "Workweek start day can only be changed once per pay period. Please wait until 2022-10-05 to change it again."
+              }
+            ]
+          },
+          "payment_configs_company_not_partner_managed": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "Non-embedded company is not eligible for payment configuration. This company has not completed migration to partner-managed payroll."
               }
             ]
           },
