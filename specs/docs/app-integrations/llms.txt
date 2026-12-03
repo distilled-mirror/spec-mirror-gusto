@@ -230,6 +230,7 @@
 ## Changelog
 - [v2026-06-15 Deprecation](https://docs.gusto.com/app-integrations/changelog/v2026-06-15-deprecation.md)
 - [v2026-12-01](https://docs.gusto.com/app-integrations/changelog/v2026-12-01.md)
+- [November, 2026](https://docs.gusto.com/app-integrations/changelog/november-2026.md)
 - [October, 2026](https://docs.gusto.com/app-integrations/changelog/october-2026.md)
 - [September, 2026](https://docs.gusto.com/app-integrations/changelog/september-2026.md)
 - [August, 2026](https://docs.gusto.com/app-integrations/changelog/august-2026.md)
@@ -237,4 +238,3 @@
 - [June, 2026](https://docs.gusto.com/app-integrations/changelog/june-2026.md)
 - [v2024-04-01 Sunset](https://docs.gusto.com/app-integrations/changelog/v2024-04-01-sunset.md)
 - [v2026-02-01 Deprecation](https://docs.gusto.com/app-integrations/changelog/v2026-02-01-deprecation.md)
-- [v2026-06-15](https://docs.gusto.com/app-integrations/changelog/v2026-06-15.md)
