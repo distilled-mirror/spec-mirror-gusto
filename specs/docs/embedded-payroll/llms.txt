@@ -139,18 +139,9 @@
 
 ## Guides: Product Partnerships
 - [Health Insurance (SimplyInsured)](https://docs.gusto.com/embedded-payroll/docs/health-insurance-simplyinsured.md)
-- [On-Demand Pay (Clair)](https://docs.gusto.com/embedded-payroll/docs/on-demand-pay-clair.md)
 - [Workers' Compensation (NEXT)](https://docs.gusto.com/embedded-payroll/docs/workers-compensation-next.md)
 - [401(k) (Guideline)](https://docs.gusto.com/embedded-payroll/docs/401k-guideline.md)
 - [Accounting integrations (Xero and QuickBooks Online)](https://docs.gusto.com/embedded-payroll/docs/testing-accounting-integrations-xero-and-qbo.md)
-
-## API Reference: Gusto API
-- Contractor Payment Groups
-  - [Generate printable contractor payment checks (pdf)](https://docs.gusto.com/embedded-payroll/reference/post-v1-contractor_payment_groups-contractor_payment_group_uuid-generated_documents-printable_contractor_payment_checks.md): This endpoint initiates the generation of contractor checks for the contractor payment group specified by contractor_payment_group_uuid. A generation status and corresponding request_uuid will be…
-- Payrolls
-  - [Get an employee earnings statement](https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement.md): Get an employee's earnings statement for the specified payroll as JSON. The statement has the same content as the pay stub PDF: gross earnings, taxes, deductions, employer contributions, a pay…
-- Treasury Tipped Occupation Codes
-  - [Get Treasury Tipped Occupation Codes](https://docs.gusto.com/embedded-payroll/reference/get-companies-company_uuid-treasury_tipped_occupation_codes.md): Returns the full list of 71 U.S. Treasury Tipped Occupation Codes (TTOCs), optionally filtered by category. Reference data; the response is identical across companies and cached for one day…
 
 ## API Reference: Versions
 - [What's new in v2026-12-01](https://docs.gusto.com/embedded-payroll/reference/whats-new-in-v2026-02-01.md)
@@ -240,6 +231,8 @@
 - Tax Payments
   - [Get all tax payments for a company](https://docs.gusto.com/embedded-payroll/reference/get-tax-payments.md): Fetches all tax payments Gusto has made (or scheduled) to tax agencies on behalf of a company.  scope: `tax_payments:read`
   - [Get a tax payment for a company](https://docs.gusto.com/embedded-payroll/reference/get-tax-payment.md): Fetches a single tax payment by UUID, including the payroll tax liabilities that make up the payment.  scope: `tax_payments:read`
+- Treasury Tipped Occupation Codes
+  - [Get Treasury Tipped Occupation Codes](https://docs.gusto.com/embedded-payroll/reference/get-companies-company_uuid-treasury_tipped_occupation_codes.md): Returns the full list of 71 U.S. Treasury Tipped Occupation Codes (TTOCs), optionally filtered by category. Reference data; the response is identical across companies and cached for one day…
 - Company Attachment
   - [Get Company Attachment Details](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-attachment.md): Retrieve the detail of an attachment uploaded by the company.  ### Related guides - [Manage company attachments](doc:manage-company-attachments)  scope: `company_attachments:read`
   - [Get a temporary url to download the Company Attachment file](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-attachment-url.md): Retrieve a temporary url to download an attachment file uploaded by the company.  ### Related guides - [Manage company attachments](doc:manage-company-attachments)  scope: `company_attachments:read`
@@ -360,6 +353,7 @@
   - [Preview a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/post-v1-companies-company_id-contractor_payment_groups-preview.md): Preview a group of contractor payments. Request will validate inputs and return preview of the contractor payment group including the expected `debit_date`. The `uuid` field will be null in the…
   - [Get a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/get-v1-contractor_payment_groups-contractor_payment_group_id.md): Returns a contractor payment group with all associated contractor payments.  scope: `payrolls:read`
   - [Cancel a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/delete-v1-contractor_payment_groups-contractor_payment_group_id.md): Cancels a contractor payment group and all associated contractor payments. All contractor payments must be cancellable, unfunded.  scope: `payrolls:run`
+  - [Generate printable contractor payment checks (pdf)](https://docs.gusto.com/embedded-payroll/reference/post-v1-contractor_payment_groups-contractor_payment_group_uuid-generated_documents-printable_contractor_payment_checks.md): This endpoint initiates the generation of contractor checks for the contractor payment group specified by contractor_payment_group_uuid. A generation status and corresponding request_uuid will be…
   - [Fund a contractor payment group [DEMO]](https://docs.gusto.com/embedded-payroll/reference/put-v1-contractor_payment_groups-contractor_payment_group_id-fund.md): > 🚧 Demo action > This action is only available in the Demo environment  Simulate funding a contractor payment group. Funding only occurs automatically in the production environment when bank…
   - [Get partner disbursements for a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/get-v1-contractor_payment_groups-id-partner_disbursements.md): Get partner disbursements for a specific contractor payment group.  scope: `partner_disbursements:read`
   - [Update partner disbursements for a contractor payment group](https://docs.gusto.com/embedded-payroll/reference/patch-v1-contractor_payment_groups-id-partner_disbursements.md): Update partner disbursements for a specific contractor payment group.  scope: `partner_disbursements:write`
@@ -454,6 +448,7 @@
   - [Cancel a payroll](https://docs.gusto.com/embedded-payroll/reference/put-api-v1-companies-company_id-payrolls-payroll_id-cancel.md): Transitions a `processed` payroll back to the `unprocessed` state. A payroll can be canceled if it meets both criteria:  - `processed` is `true` - Current time is earlier than 4pm PT on the…
   - [Get an employee pay stub (pdf)](https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub.md): Get an employee's pay stub for the specified payroll. By default, an application/pdf response will be returned. No other content types are currently supported, but may be supported in the future.…
   - [Get an employee's pay stubs](https://docs.gusto.com/embedded-payroll/reference/get-v1-employees-employee_uuid-pay_stubs.md): Get an employee's pay stubs.  Results are returned in reverse chronological order (newest first).  scope: `pay_stubs:read`
+  - [Get an employee earnings statement](https://docs.gusto.com/embedded-payroll/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-earnings_statement.md): Get an employee's earnings statement for the specified payroll as JSON. The statement has the same content as the pay stub PDF: gross earnings, taxes, deductions, employer contributions, a pay…
   - [Generate printable payroll checks (pdf)](https://docs.gusto.com/embedded-payroll/reference/post-v1-payrolls-payroll_uuid-generated_documents-printable_payroll_checks.md): This endpoint initiates the generation of employee checks for the payroll specified by payroll_uuid. A generation status and corresponding request_uuid will be returned. Use the generated document…
   - [Get partner disbursements for a payroll](https://docs.gusto.com/embedded-payroll/reference/get-v1-companies-company_id-payrolls-id-partner_disbursements.md): Get partner disbursements for a specific payroll.  scope: `partner_disbursements:read`
   - [Update partner disbursements for a payroll](https://docs.gusto.com/embedded-payroll/reference/patch-v1-companies-company_id-payrolls-id-partner_disbursements.md): Update partner disbursements for a specific payroll.  scope: `partner_disbursements:write`
@@ -581,6 +576,7 @@
 - [Security at Gusto](https://docs.gusto.com/embedded-payroll/page/security-at-gusto.md)
 
 ## Changelog
+- [Added Treasury Tipped Occupation Code (TTOC) support for jobs](https://docs.gusto.com/embedded-payroll/changelog/added-treasury-tipped-occupation-code-ttoc-support-for-jobs.md)
 - [v2026-06-15 Deprecation](https://docs.gusto.com/embedded-payroll/changelog/v2026-06-15-deprecation.md)
 - [v2026-12-01](https://docs.gusto.com/embedded-payroll/changelog/v2026-12-01.md)
 - [12-01-26 Partner notification changes](https://docs.gusto.com/embedded-payroll/changelog/12-01-26-partner-notification-changes.md)
@@ -590,4 +586,3 @@
 - [11-02-26 Partner notification changes](https://docs.gusto.com/embedded-payroll/changelog/11-02-26-partner-notification-changes.md)
 - [Added validation for webhook subscription URLs](https://docs.gusto.com/embedded-payroll/changelog/return-422-for-invalid-or-inaccessible-webhook-subscription-urls.md)
 - [10-01-26 Partner notification changes](https://docs.gusto.com/embedded-payroll/changelog/10-01-26-partner-notification-changes.md)
-- [Added contractor lifecycle webhooks for future-dated transitions](https://docs.gusto.com/embedded-payroll/changelog/added-contractor-lifecycle-webhooks-for-future-dated-transitions.md)
