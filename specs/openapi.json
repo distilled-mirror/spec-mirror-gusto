@@ -23283,9 +23283,9 @@
             "in": "header",
             "name": "X-Gusto-API-Version",
             "schema": {
-              "default": "2026-06-15",
+              "default": "2026-12-01",
               "enum": [
-                "2026-06-15"
+                "2026-12-01"
               ],
               "type": "string"
             }
@@ -23381,7 +23381,8 @@
           "Jobs and Compensations"
         ],
         "x-gusto-integration-type": [
-          "embedded"
+          "embedded",
+          "app-integrations"
         ],
         "x-gusto-rswag": true
       },
@@ -23394,9 +23395,9 @@
             "in": "header",
             "name": "X-Gusto-API-Version",
             "schema": {
-              "default": "2026-06-15",
+              "default": "2026-12-01",
               "enum": [
-                "2026-06-15"
+                "2026-12-01"
               ],
               "type": "string"
             }
@@ -23494,7 +23495,8 @@
           "Jobs and Compensations"
         ],
         "x-gusto-integration-type": [
-          "embedded"
+          "embedded",
+          "app-integrations"
         ],
         "x-gusto-rswag": true
       }
@@ -28029,9 +28031,9 @@
             "in": "header",
             "name": "X-Gusto-API-Version",
             "schema": {
-              "default": "2026-06-15",
+              "default": "2026-12-01",
               "enum": [
-                "2026-06-15"
+                "2026-12-01"
               ],
               "type": "string"
             }
@@ -28095,7 +28097,8 @@
           "Jobs and Compensations"
         ],
         "x-gusto-integration-type": [
-          "embedded"
+          "embedded",
+          "app-integrations"
         ],
         "x-gusto-rswag": true
       },
@@ -28108,9 +28111,9 @@
             "in": "header",
             "name": "X-Gusto-API-Version",
             "schema": {
-              "default": "2026-06-15",
+              "default": "2026-12-01",
               "enum": [
-                "2026-06-15"
+                "2026-12-01"
               ],
               "type": "string"
             }
@@ -28183,7 +28186,8 @@
           "Jobs and Compensations"
         ],
         "x-gusto-integration-type": [
-          "embedded"
+          "embedded",
+          "app-integrations"
         ],
         "x-gusto-rswag": true
       },
@@ -28196,9 +28200,9 @@
             "in": "header",
             "name": "X-Gusto-API-Version",
             "schema": {
-              "default": "2026-06-15",
+              "default": "2026-12-01",
               "enum": [
-                "2026-06-15"
+                "2026-12-01"
               ],
               "type": "string"
             }
@@ -28239,7 +28243,7 @@
                 }
               }
             },
-            "description": "successful blank title on a non-primary active job"
+            "description": "successful - clear treasury tipped occupation code"
           },
           "404": {
             "content": {
@@ -28271,6 +28275,11 @@
                     "value": {
                       "$ref": "#/components/schemas/Unprocessable-Entity-Error-Object/x-examples/job_invalid_hire_date"
                     }
+                  },
+                  "job_invalid_treasury_tipped_occupation_code": {
+                    "value": {
+                      "$ref": "#/components/schemas/Unprocessable-Entity-Error-Object/x-examples/job_invalid_treasury_tipped_occupation_code"
+                    }
                   }
                 },
                 "schema": {
@@ -28291,7 +28300,8 @@
           "Jobs and Compensations"
         ],
         "x-gusto-integration-type": [
-          "embedded"
+          "embedded",
+          "app-integrations"
         ],
         "x-gusto-rswag": true
       }
@@ -38488,8 +38498,11 @@
             "type": "string"
           },
           "title": {
-            "description": "The job title for this compensation.",
-            "type": "string"
+            "description": "The job title for this compensation. Null when the job has no title.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uuid": {
             "description": "The UUID of the compensation in Gusto.",
@@ -49465,9 +49478,12 @@
             "type": "array"
           },
           "current_compensation_uuid": {
-            "description": "The UUID of the current active compensation record for this job. Requires the `compensations:read` scope.",
+            "description": "The UUID of the current active compensation record for this job. Null when the job has no current compensation. Requires the `compensations:read` scope.",
             "readOnly": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "employee_uuid": {
             "description": "The UUID of the employee to which the job belongs.",
@@ -49501,9 +49517,12 @@
             "type": "boolean"
           },
           "rate": {
-            "description": "The employee's pay rate for this job (e.g., hourly wage or annual salary). This is sensitive compensation data and requires the `compensations:read` scope.",
+            "description": "The employee's pay rate for this job (e.g., hourly wage or annual salary). Null when the job has no current compensation. This is sensitive compensation data and requires the `compensations:read` scope.",
             "readOnly": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "state_wc_class_code": {
             "description": "The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more.",
@@ -49522,13 +49541,35 @@
             ]
           },
           "title": {
-            "default": null,
+            "default": "",
             "description": "The title for the job.",
             "readOnly": false,
             "type": [
               "string",
               "null"
             ]
+          },
+          "treasury_tipped_occupation_codes": {
+            "description": "The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an effective_date. The first entry is in effect today only if its effective_date is today or earlier. Every other entry is scheduled to take effect on its future effective_date. The list is empty when the job has no current or scheduled code.\n",
+            "items": {
+              "properties": {
+                "code": {
+                  "description": "One of the valid TTOC code strings (e.g., \"101\"). Null on a future entry means the code is scheduled to be cleared on that date.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "effective_date": {
+                  "description": "The date this code takes effect, in ISO 8601 format (YYYY-MM-DD).",
+                  "format": "date",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
           },
           "two_percent_shareholder": {
             "description": "Whether the employee owns at least 2% of the company.",
@@ -49572,9 +49613,10 @@
             "payment_unit": "Year",
             "primary": true,
             "rate": "78000.00",
-            "state_wc_class_code": null,
-            "state_wc_covered": null,
+            "state_wc_class_code": "",
+            "state_wc_covered": "",
             "title": "Account Director",
+            "treasury_tipped_occupation_codes": [],
             "two_percent_shareholder": false,
             "uuid": "d6d1035e-8a21-4e1d-89d5-fa894f9aff97",
             "version": "gr78930htutrz444kuytr3s5hgxykuveb523fwl8sir"
@@ -49600,9 +49642,10 @@
             "payment_unit": "Hour",
             "primary": false,
             "rate": "25.00",
-            "state_wc_class_code": null,
-            "state_wc_covered": null,
+            "state_wc_class_code": "",
+            "state_wc_covered": "",
             "title": "Senior Consultant",
+            "treasury_tipped_occupation_codes": [],
             "two_percent_shareholder": false,
             "uuid": "a1b2c3d4-5678-9012-abcd-ef1234567890",
             "version": "hj29fh3298hf9832hf98h32f89h32f89h32f9832"
@@ -49675,6 +49718,36 @@
           }
         ],
         "description": "Request body for updating a job.",
+        "properties": {
+          "treasury_tipped_occupation_codes": {
+            "description": "U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422 (dates before 2026-01-01 count as 2026-01-01).",
+            "items": {
+              "properties": {
+                "code": {
+                  "description": "One of the 71 valid codes returned by GET /v1/companies/{company_id}/treasury_tipped_occupation_codes. Pass null to clear the code on the effective date.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "effective_date": {
+                  "description": "The ISO 8601 date on which the entry takes effect. Dates before 2026-01-01 are stored as 2026-01-01, and each stored date must be unique in the list. Required when the list has more than one entry. With a single entry, it is optional — if omitted or null, the server uses today when the job already has a TTOC, and otherwise the current job title's start date (no earlier than 2026-01-01).",
+                  "format": "date",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "type": "object"
+            },
+            "maxItems": 25,
+            "type": "array"
+          }
+        },
         "type": "object",
         "x-examples": {
           "update_job": {
@@ -60426,6 +60499,168 @@
               }
             ]
           },
+          "break_policy_blank_jurisdiction": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "jurisdiction",
+                "message": "Jurisdiction cannot be blank"
+              }
+            ]
+          },
+          "break_policy_break_type_change": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "rules",
+                "message": "Rules rule at index 0 cannot change break_type from 'meal' to 'rest'"
+              }
+            ]
+          },
+          "break_policy_duplicate_break_type": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "rules",
+                "message": "Rules duplicate break_type 'meal' — only one rule per break type is allowed"
+              }
+            ]
+          },
+          "break_policy_duplicate_name": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "Break policy names must be unique for a company"
+              }
+            ]
+          },
+          "break_policy_employees_required": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "employees",
+                "message": "Employees must be a non-empty array"
+              }
+            ]
+          },
+          "break_policy_ineligible_employees": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "employees",
+                "message": "Includes employees not eligible for break policies: 9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a"
+              }
+            ]
+          },
+          "break_policy_invalid_break_rule_uuids": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "break_rule_uuids",
+                "message": "Break rule uuids must be an array of strings"
+              }
+            ]
+          },
+          "break_policy_invalid_break_type": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "rules",
+                "message": "Rules rule at index 0 has invalid break_type 'lunch' (must be 'meal' or 'rest')"
+              }
+            ]
+          },
+          "break_policy_invalid_duration": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "rules",
+                "message": "Rules rule at index 0 break_duration_in_minutes must be a positive integer"
+              }
+            ]
+          },
+          "break_policy_invalid_effective_date": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "effective_date",
+                "message": "Effective date is not a valid date"
+              }
+            ]
+          },
+          "break_policy_name_required": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "name",
+                "message": "Name is required"
+              }
+            ]
+          },
+          "break_policy_reassignment_with_recorded_break": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "You can only assign a different break rule before a break has been recorded for the employee on this date. Remove the existing break or try again tomorrow."
+              }
+            ]
+          },
+          "break_policy_rule_removal_with_recorded_break": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "You can only remove an employee from a break rule before a break has been recorded for them on this date. Remove the existing break or try again tomorrow."
+              }
+            ]
+          },
+          "break_policy_rules_required": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "rules",
+                "message": "Rules is required"
+              }
+            ]
+          },
+          "break_policy_too_many_rules": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "rules",
+                "message": "Cannot have more than 2 rules"
+              }
+            ]
+          },
+          "break_policy_unknown_employees": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "Unknown employee UUIDs"
+              }
+            ]
+          },
+          "break_policy_unknown_employees_on_remove": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "employees",
+                "message": "Includes unknown employees: 9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a"
+              }
+            ]
+          },
+          "break_policy_unknown_rule": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "Unknown break rule received"
+              }
+            ]
+          },
           "bulk_report_invalid_report_type": {
             "errors": [
               {
@@ -61721,15 +61956,6 @@
               }
             ]
           },
-          "job_title_required": {
-            "errors": [
-              {
-                "category": "invalid_attribute_value",
-                "error_key": "title",
-                "message": "Title is required"
-              }
-            ]
-          },
           "masked_ein_not_allowed": {
             "errors": [
               {
@@ -61974,6 +62200,105 @@
                 "category": "invalid_operation",
                 "error_key": "base",
                 "message": "Cannot delete onboarded employee"
+              }
+            ]
+          },
+          "overtime_policy_double_not_after_daily": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "double_overtime_hours_threshold",
+                "message": "Double overtime hours threshold must occur after daily overtime hours."
+              }
+            ]
+          },
+          "overtime_policy_double_without_daily": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "double_overtime_hours_threshold",
+                "message": "Double overtime hours threshold cannot be set without daily overtime hours."
+              }
+            ]
+          },
+          "overtime_policy_duplicate_name": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "name",
+                "message": "Name already exists for an active OvertimeSetting"
+              }
+            ]
+          },
+          "overtime_policy_has_assigned_employees": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "You cannot delete an overtime policy while there are still employees on it. Please reassign them to a different policy first."
+              }
+            ]
+          },
+          "overtime_policy_ineligible_employees": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "employees",
+                "message": "Only hourly and salaried non-exempt employees can be assigned to an overtime policy. Rejected employees: 9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a"
+              }
+            ]
+          },
+          "overtime_policy_invalid_effective_date": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "effective_date",
+                "message": "Effective date is not a valid date"
+              }
+            ]
+          },
+          "overtime_policy_invalid_threshold": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "Invalid value for Integer(): \"forty\""
+              }
+            ]
+          },
+          "overtime_policy_name_required": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "name",
+                "message": "Name is required"
+              }
+            ]
+          },
+          "overtime_policy_name_too_long": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "name",
+                "message": "Name is too long (maximum is 255 characters)"
+              }
+            ]
+          },
+          "overtime_policy_requires_pay_schedule": {
+            "errors": [
+              {
+                "category": "invalid_operation",
+                "error_key": "base",
+                "message": "You must set up a pay schedule before using overtime policies. Please create it in order to use this endpoint."
+              }
+            ]
+          },
+          "overtime_policy_threshold_out_of_range": {
+            "errors": [
+              {
+                "category": "invalid_attribute_value",
+                "error_key": "weekly_overtime_hours_threshold",
+                "message": "Weekly overtime hours threshold must be greater than or equal to 10"
               }
             ]
           },

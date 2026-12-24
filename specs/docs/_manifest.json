@@ -3,7 +3,7 @@
     "https://docs.gusto.com/app-integrations/llms.txt",
     "https://docs.gusto.com/embedded-payroll/llms.txt"
   ],
-  "count": 462,
+  "count": 467,
   "pages": [
     {
       "page": "https://docs.gusto.com/app-integrations/reference/delete-department",
@@ -54,6 +54,11 @@
       "page": "https://docs.gusto.com/app-integrations/reference/delete-v1-home_addresses-home_address_uuid",
       "markdown": "https://docs.gusto.com/app-integrations/reference/delete-v1-home_addresses-home_address_uuid.md",
       "file": "app-integrations/reference/delete-v1-home_addresses-home_address_uuid.md"
+    },
+    {
+      "page": "https://docs.gusto.com/app-integrations/reference/delete-v1-jobs-job_id",
+      "markdown": "https://docs.gusto.com/app-integrations/reference/delete-v1-jobs-job_id.md",
+      "file": "app-integrations/reference/delete-v1-jobs-job_id.md"
     },
     {
       "page": "https://docs.gusto.com/app-integrations/reference/delete-v1-recurring_reimbursements",
@@ -301,6 +306,11 @@
       "file": "app-integrations/reference/get-v1-employees-employee_id-home_addresses.md"
     },
     {
+      "page": "https://docs.gusto.com/app-integrations/reference/get-v1-employees-employee_id-jobs",
+      "markdown": "https://docs.gusto.com/app-integrations/reference/get-v1-employees-employee_id-jobs.md",
+      "file": "app-integrations/reference/get-v1-employees-employee_id-jobs.md"
+    },
+    {
       "page": "https://docs.gusto.com/app-integrations/reference/get-v1-employees-employee_id-recurring_reimbursements",
       "markdown": "https://docs.gusto.com/app-integrations/reference/get-v1-employees-employee_id-recurring_reimbursements.md",
       "file": "app-integrations/reference/get-v1-employees-employee_id-recurring_reimbursements.md"
@@ -344,6 +354,11 @@
       "page": "https://docs.gusto.com/app-integrations/reference/get-v1-home_addresses-home_address_uuid",
       "markdown": "https://docs.gusto.com/app-integrations/reference/get-v1-home_addresses-home_address_uuid.md",
       "file": "app-integrations/reference/get-v1-home_addresses-home_address_uuid.md"
+    },
+    {
+      "page": "https://docs.gusto.com/app-integrations/reference/get-v1-jobs-job_id",
+      "markdown": "https://docs.gusto.com/app-integrations/reference/get-v1-jobs-job_id.md",
+      "file": "app-integrations/reference/get-v1-jobs-job_id.md"
     },
     {
       "page": "https://docs.gusto.com/app-integrations/reference/get-v1-jobs-job_id-compensations",
@@ -511,6 +526,11 @@
       "file": "app-integrations/reference/post-v1-employees-employee_id-home_addresses.md"
     },
     {
+      "page": "https://docs.gusto.com/app-integrations/reference/post-v1-employees-employee_id-jobs",
+      "markdown": "https://docs.gusto.com/app-integrations/reference/post-v1-employees-employee_id-jobs.md",
+      "file": "app-integrations/reference/post-v1-employees-employee_id-jobs.md"
+    },
+    {
       "page": "https://docs.gusto.com/app-integrations/reference/post-v1-employees-employee_id-recurring_reimbursements",
       "markdown": "https://docs.gusto.com/app-integrations/reference/post-v1-employees-employee_id-recurring_reimbursements.md",
       "file": "app-integrations/reference/post-v1-employees-employee_id-recurring_reimbursements.md"
@@ -649,6 +669,11 @@
       "page": "https://docs.gusto.com/app-integrations/reference/put-v1-home_addresses-home_address_uuid",
       "markdown": "https://docs.gusto.com/app-integrations/reference/put-v1-home_addresses-home_address_uuid.md",
       "file": "app-integrations/reference/put-v1-home_addresses-home_address_uuid.md"
+    },
+    {
+      "page": "https://docs.gusto.com/app-integrations/reference/put-v1-jobs-job_id",
+      "markdown": "https://docs.gusto.com/app-integrations/reference/put-v1-jobs-job_id.md",
+      "file": "app-integrations/reference/put-v1-jobs-job_id.md"
     },
     {
       "page": "https://docs.gusto.com/app-integrations/reference/put-v1-locations-location_id",
